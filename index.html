@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>무료 라이브 선물 | 지니뷰티랩</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#0b0d12;--card:#151924;--line:#232a38;--text:#eef1f6;--mute:#8d97a8;--blue:#3d8bff;--blue2:#5aa0ff;--orange:#ff9f43}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:56px 20px 80px}
+.eyebrow{color:var(--blue2);font-weight:700;font-size:14px;letter-spacing:.02em}
+h1{font-size:32px;line-height:1.3;margin:10px 0 12px;letter-spacing:-.02em}
+.lead{color:var(--mute);font-size:16px;line-height:1.7;margin:0 0 36px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:18px}
+.item .no{display:inline-block;background:#1f2a40;color:var(--blue2);font-weight:800;font-size:13px;padding:4px 10px;border-radius:99px}
+.item h2{font-size:22px;margin:12px 0 8px;letter-spacing:-.01em}
+.item p{color:var(--mute);font-size:15px;line-height:1.7;margin:0 0 16px}
+.item img{width:100%;border-radius:12px;border:1px solid var(--line);margin:0 0 16px;display:block}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:15px;padding:13px 18px;border-radius:12px;background:var(--blue);color:#fff}
+.btn.sub{background:#222a39;color:var(--text)}
+.tip{background:#1d1a12;border:1px solid #3a3020;color:#f3d9a8;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;margin-top:14px}
+.foot{color:var(--mute);font-size:13px;text-align:center;margin-top:40px;line-height:1.7}
+/* 잠금 */
+body.locked .wrap{filter:blur(14px);pointer-events:none;user-select:none}
+.gate{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(5,7,10,.55);z-index:10}
+body.locked .gate{display:flex}
+.modal{width:100%;max-width:460px;background:#151821;border:1px solid #2a3140;border-radius:24px;padding:28px 26px 26px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.modal .eyebrow{font-size:14px}
+.modal h3{font-size:24px;margin:8px 0 18px}
+.modal p{color:#c3cad6;font-size:15px;margin:0 0 14px}
+.modal input{width:100%;height:58px;border-radius:14px;border:1.5px solid #3d8bff;background:#1b2030;color:#fff;font-size:18px;text-align:center;outline:none;font-family:inherit}
+.modal input::placeholder{color:#7d8698}
+.modal button{width:100%;height:58px;margin-top:12px;border:0;border-radius:14px;background:linear-gradient(180deg,#4d97ff,#3a82f4);color:#fff;font-size:17px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 10px 30px rgba(61,139,255,.35)}
+.err{color:#ff7b7b;font-size:14px;text-align:center;margin-top:10px;min-height:20px}
+.shake{animation:sh .35s}
+@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+</style>
+</head>
+<body class="locked">
+
+<div class="gate" role="dialog" aria-modal="true" aria-labelledby="gt">
+  <form class="modal" id="f" autocomplete="off">
+    <div class="eyebrow">🎁 라이브 참여자 전용</div>
+    <h3 id="gt">무료 선물 받기</h3>
+    <p>라이브에서 안내해 드린 <b>비밀번호</b>를 입력해 주세요.</p>
+    <input id="pw" type="password" inputmode="text" placeholder="비밀번호" aria-label="비밀번호" autofocus>
+    <button type="submit">자료 받으러 가기 →</button>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+</div>
+
+<main class="wrap">
+  <div class="eyebrow">12월 무료 라이브 · 지니뷰티랩</div>
+  <h1>오늘 라이브 선물<br>2가지예요</h1>
+  <p class="lead">와 주셔서 감사해요! 아래 두 가지를 지금 바로 저장해 두세요.<br>천천히 따라 해 보시고 꼭 설치 성공해서 알려 주세요.</p>
+
+  <section class="item">
+    <span class="no">선물 1</span>
+    <h2>네이버 블로그 자동화 · 무료 설치 가이드</h2>
+    <p>키워드 하나로 블로그 글감 찾기부터 글쓰기까지, 처음 설치하는 순서를 그대로 따라 하시면 돼요.</p>
+    <div class="btns">
+      <a class="btn" href="https://geniebeautylab-cmd.github.io/nailblog-free-guide/" target="_blank" rel="noopener">웹 가이드 보기 →</a>
+      <a class="btn sub" href="files/blog-guide.pdf" download="블로그_자동화_설치가이드.pdf">PDF 저장</a>
+    </div>
+  </section>
+
+  <section class="item">
+    <span class="no">선물 2</span>
+    <h2>릴스 편집 자동화 스킬 · 설치 가이드</h2>
+    <img src="files/reels-prev.png" alt="릴스 편집 자동화 설치 가이드 미리보기">
+    <p>찍은 영상을 넣고 "릴스로 편집해줘" 한마디면 컷·자막·효과음까지 편집돼요. 가이드 PDF에 설치 순서가 그대로 들어 있어요.</p>
+    <div class="btns">
+      <a class="btn" href="files/reels-guide.pdf" download="네일피티_릴스편집스킬_무료라이브선물.pdf">가이드 PDF 저장</a>
+      <a class="btn sub" href="files/nailpt-reels.zip" download="nailpt-reels.zip">스킬 파일(zip)만 받기</a>
+    </div>
+    <div class="tip">💡 컴퓨터(PC)에서 받아 주세요. 스킬 파일은 PDF 안에도 첨부돼 있어서, PDF만 저장하셔도 설치할 수 있어요.</div>
+  </section>
+
+  <p class="foot">라이브 참여자분들께만 드리는 자료예요. 링크와 비밀번호는 다른 곳에 올리지 말아 주세요.<br>© 지니뷰티랩</p>
+</main>
+
+<script>
+(function(){
+  var H="da26b77becf8bcc17aa4e59a0205d8910373e5a25e0d7993fd5b2856c21ecdbb", K="lg1202-ok";
+  function open_(){document.body.classList.remove("locked");}
+  try{ if(localStorage.getItem(K)===H) open_(); }catch(e){}
+  function sha(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")});}
+  document.getElementById("f").addEventListener("submit",function(e){
+    e.preventDefault();
+    var v=document.getElementById("pw").value.trim().replace(/\s+/g,"");
+    sha(v).then(function(h){
+      if(h===H){ try{localStorage.setItem(K,H)}catch(e){} open_(); }
+      else{ var f=document.getElementById("f"); document.getElementById("err").textContent="비밀번호가 달라요. 라이브에서 안내한 숫자를 다시 확인해 주세요."; f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake"); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
