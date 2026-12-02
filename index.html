@@ -23,6 +23,14 @@ h1{font-size:32px;line-height:1.3;margin:10px 0 12px;letter-spacing:-.02em}
 .btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:15px;padding:13px 18px;border-radius:12px;background:var(--blue);color:#fff}
 .btn.sub{background:#222a39;color:var(--text)}
 .tip{background:#1d1a12;border:1px solid #3a3020;color:#f3d9a8;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;margin-top:14px}
+.howto{background:#10141d;border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;margin-top:16px}
+.howto h4{margin:0 0 10px;font-size:17px}
+.howto ol{margin:0 0 12px;padding-left:20px;color:#c9d0db;font-size:15px;line-height:1.75}
+.prompt{background:#0b0e15;border:1px dashed #3d8bff;border-radius:10px;padding:14px;font-size:14.5px;line-height:1.65;color:#dfe8ff;word-break:keep-all;user-select:all}
+.copy{margin:8px 0 14px;border:0;border-radius:10px;background:#222a39;color:#fff;font:700 14px Pretendard,sans-serif;padding:10px 14px;cursor:pointer}
+.copy.done{background:#1f7a4a}
+.after{color:#c9d0db;font-size:14.5px;margin:4px 0 0;line-height:1.6}
+.small{color:var(--mute);font-size:13px;margin:12px 0 0}.small a{color:var(--mute)}
 .foot{color:var(--mute);font-size:13px;text-align:center;margin-top:40px;line-height:1.7}
 /* 잠금 */
 body.locked .wrap{filter:blur(14px);pointer-events:none;user-select:none}
@@ -74,10 +82,28 @@ body.locked .gate{display:flex}
     <img src="files/reels-prev.png" alt="릴스 편집 자동화 설치 가이드 미리보기">
     <p>찍은 영상을 넣고 "릴스로 편집해줘" 한마디면 컷·자막·효과음까지 편집돼요. 가이드 PDF에 설치 순서가 그대로 들어 있어요.</p>
     <div class="btns">
-      <a class="btn" href="files/reels-guide.pdf" download="네일피티_릴스편집스킬_무료라이브선물.pdf">가이드 PDF 저장</a>
-      <a class="btn sub" href="files/nailpt-reels.zip" download="nailpt-reels.zip">스킬 파일(zip)만 받기</a>
+      <a class="btn" href="reels-guide/">웹 가이드 보기 →</a>
+      <a class="btn sub" href="files/reels-guide.pdf" download="네일피티_릴스편집스킬_무료라이브선물.pdf">PDF 저장</a>
     </div>
-    <div class="tip">💡 컴퓨터(PC)에서 받아 주세요. 스킬 파일은 PDF 안에도 첨부돼 있어서, PDF만 저장하셔도 설치할 수 있어요.</div>
+
+    <div class="howto">
+      <h4>설치는 이렇게 해요 (컴퓨터에서)</h4>
+      <ol>
+        <li><b>PDF 저장</b>을 눌러 컴퓨터 <b>다운로드</b> 폴더에 받아요. 스킬 파일이 PDF 안에 들어 있어서 다른 파일은 필요 없어요.</li>
+        <li><b>Claude 앱</b>(Pro 이상)을 열고 왼쪽 위 <b>Code</b> 탭으로 가요. 앱이 없으면 claude.ai/download 에서 설치해요.</li>
+        <li>Code 탭 채팅창에 받은 <b>PDF를 끌어다 놓고</b>, 아래 문장을 복사해서 그대로 보내요.</li>
+      </ol>
+      <div class="prompt" id="pr">이 PDF 안에 첨부된 nailpt-reels.zip 을 꺼내서(pypdf로 첨부파일 추출) 압축 풀고 ~/.claude/skills 에 넣은 다음, 맥이면 install.sh, 윈도우면 install.ps1 을 실행해서 설치까지 끝내줘.</div>
+      <button type="button" class="copy" data-t="pr">설치 문장 복사하기</button>
+      <ol start="4">
+        <li>중간에 <b>허용</b>을 물어보면 허용, 컴퓨터 비밀번호 창이 뜨면 원장님이 직접 입력해요. 처음 설치는 20~30분 걸려요.</li>
+        <li>끝나면 Claude 앱을 껐다 켜고 아래처럼 물어봐요.</li>
+      </ol>
+      <div class="prompt" id="pr2">릴스 편집 스킬 설치됐는지 확인해줘</div>
+      <button type="button" class="copy" data-t="pr2">확인 문장 복사하기</button>
+      <p class="after">설치가 끝나면 Code 탭에 영상을 끌어다 놓고 <b>"이 영상 릴스로 편집해줘"</b> 한 줄이면 돼요.</p>
+    </div>
+    <p class="small"><a href="files/nailpt-reels.zip" download="nailpt-reels.zip">스킬 파일(zip)만 따로 받기</a> · PDF로 설치가 안 될 때만 쓰세요</p>
   </section>
 
   <p class="foot">라이브 참여자분들께만 드리는 자료예요. 링크와 비밀번호는 다른 곳에 올리지 말아 주세요.<br>© 지니뷰티랩</p>
@@ -85,7 +111,7 @@ body.locked .gate{display:flex}
 
 <script>
 (function(){
-  var H="da26b77becf8bcc17aa4e59a0205d8910373e5a25e0d7993fd5b2856c21ecdbb", K="lg1202-ok";
+  var H="d3dbc9caad9e15e6ca28dd7815064784d838a84fd2967b017dce8429d958e3bb", K="lg-gift-ok";
   function open_(){document.body.classList.remove("locked");}
   try{ if(localStorage.getItem(K)===H) open_(); }catch(e){}
   function sha(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")});}
@@ -94,9 +120,10 @@ body.locked .gate{display:flex}
     var v=document.getElementById("pw").value.trim().replace(/\s+/g,"");
     sha(v).then(function(h){
       if(h===H){ try{localStorage.setItem(K,H)}catch(e){} open_(); }
-      else{ var f=document.getElementById("f"); document.getElementById("err").textContent="비밀번호가 달라요. 라이브에서 안내한 숫자를 다시 확인해 주세요."; f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake"); }
+      else{ var f=document.getElementById("f"); document.getElementById("err").textContent="비밀번호가 달라요. 라이브에서 안내한 8자리 숫자를 다시 확인해 주세요."; f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake"); }
     });
   });
+  document.querySelectorAll(".copy").forEach(function(b){b.addEventListener("click",function(){var s=document.getElementById(b.dataset.t).innerText;var ok=function(){b.textContent="복사됐어요 ✓";b.classList.add("done");setTimeout(function(){b.textContent=b.dataset.t==="pr"?"설치 문장 복사하기":"확인 문장 복사하기";b.classList.remove("done")},1800)};if(navigator.clipboard)navigator.clipboard.writeText(s).then(ok,function(){window.prompt("복사해 주세요",s)});else window.prompt("복사해 주세요",s);});});
 })();
 </script>
 </body>
