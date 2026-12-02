@@ -117,7 +117,7 @@ body.locked .gate{display:flex}
   function sha(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")});}
   document.getElementById("f").addEventListener("submit",function(e){
     e.preventDefault();
-    var v=document.getElementById("pw").value.trim().replace(/\s+/g,"");
+    var v=document.getElementById("pw").value.trim().replace(/[^0-9]/g,"");
     sha(v).then(function(h){
       if(h===H){ try{localStorage.setItem(K,H)}catch(e){} open_(); }
       else{ var f=document.getElementById("f"); document.getElementById("err").textContent="비밀번호가 달라요. 라이브에서 안내한 8자리 숫자를 다시 확인해 주세요."; f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake"); }
