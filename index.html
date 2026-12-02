@@ -43,6 +43,9 @@ body.locked .gate{display:flex}
 .modal input{width:100%;height:58px;border-radius:14px;border:1.5px solid #3d8bff;background:#1b2030;color:#fff;font-size:18px;text-align:center;outline:none;font-family:inherit}
 .modal input::placeholder{color:#7d8698}
 .modal button{width:100%;height:58px;margin-top:12px;border:0;border-radius:14px;background:linear-gradient(180deg,#4d97ff,#3a82f4);color:#fff;font-size:17px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 10px 30px rgba(61,139,255,.35)}
+.pwbox{position:relative}
+.pwbox input{padding:0 76px}
+.eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:auto!important;height:40px!important;margin:0!important;padding:0 14px;border-radius:10px!important;background:#2a3245!important;box-shadow:none!important;color:#dfe6f2!important;font-size:14px!important;font-weight:700}
 .err{color:#ff7b7b;font-size:14px;text-align:center;margin-top:10px;min-height:20px}
 .shake{animation:sh .35s}
 @keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
@@ -55,7 +58,10 @@ body.locked .gate{display:flex}
     <div class="eyebrow">🎁 라이브 참여자 전용</div>
     <h3 id="gt">무료 선물 받기</h3>
     <p>라이브에서 안내해 드린 <b>비밀번호</b>를 입력해 주세요.</p>
-    <input id="pw" type="password" inputmode="numeric" placeholder="비밀번호" aria-label="비밀번호" autofocus>
+    <div class="pwbox">
+      <input id="pw" type="password" inputmode="numeric" placeholder="비밀번호" aria-label="비밀번호" autofocus>
+      <button type="button" id="eye" class="eye" aria-label="비밀번호 보기" aria-pressed="false">보기</button>
+    </div>
     <button type="submit">자료 받으러 가기 →</button>
     <div class="err" id="err" aria-live="polite"></div>
   </form>
@@ -115,6 +121,8 @@ body.locked .gate{display:flex}
   function open_(){document.body.classList.remove("locked");}
   try{ if(localStorage.getItem(K)===H) open_(); }catch(e){}
   function sha(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")});}
+  var eye=document.getElementById("eye"), pw=document.getElementById("pw");
+  eye.addEventListener("click",function(){var show=pw.type==="password";pw.type=show?"text":"password";eye.textContent=show?"숨기기":"보기";eye.setAttribute("aria-pressed",show?"true":"false");eye.setAttribute("aria-label",show?"비밀번호 숨기기":"비밀번호 보기");pw.focus();});
   document.getElementById("f").addEventListener("submit",function(e){
     e.preventDefault();
     var v=document.getElementById("pw").value.trim().replace(/[^0-9]/g,"");
